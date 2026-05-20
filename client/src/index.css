@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { 
+    background-color: #f5f6f8; 
+    color: #202124; 
+  }
+}
+
+@layer components {
+  /* Hide scrollbar for category nav */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .chip { 
+    @apply inline-flex items-center gap-1 bg-blue-light text-blue text-[11px] font-semibold px-[10px] py-[3px] rounded-full; 
+  }
+
+  .nav-icon-btn { 
+    @apply flex flex-col items-center gap-[2px] px-[10px] py-[8px] rounded cursor-pointer transition-colors relative border-none bg-transparent text-gray-500 text-[11px] whitespace-nowrap hover:bg-gray-100 hover:text-blue; 
+  }
+
+  .search-btn { 
+    @apply bg-blue text-white border-none px-5 text-sm font-semibold cursor-pointer whitespace-nowrap transition-colors hover:bg-blue-dark; 
+  }
+}
+
+/* SKELETON */
+.skeleton { 
+  background: linear-gradient(90deg, #f1f3f4 25%, #e8eaed 50%, #f1f3f4 75%); 
+  background-size: 200% 100%; 
+  animation: shimmer 1.5s infinite; 
+  border-radius: 6px; 
+}
+@keyframes shimmer { 
+  0% { background-position: 200% 0 } 
+  100% { background-position: -200% 0 } 
+}
