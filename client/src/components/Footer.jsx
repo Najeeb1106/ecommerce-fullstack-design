@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const Footer = () => {
   return (
     <footer className="bg-gray-800 text-gray-300 mt-10">
-      <div className="max-w-[1280px] mx-auto px-5 py-10 grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-8 max-lg:grid-cols-[1fr_1fr] max-sm:grid-cols-1">
+      <div className="max-w-full px-6 py-10 grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-8 max-lg:grid-cols-[1fr_1fr] max-sm:grid-cols-1">
         
         <div className="flex flex-col">
           <Link to="/" className="font-syne text-2xl font-extrabold text-white whitespace-nowrap flex items-center gap-1.5 mb-3">
@@ -69,7 +69,7 @@ const Footer = () => {
       </div>
       
       <div className="border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 py-4 flex justify-between items-center text-xs text-gray-400 flex-wrap gap-2.5">
+        <div className="max-w-full px-6 py-4 flex justify-between items-center text-xs text-gray-400 flex-wrap gap-2.5">
           <span>© 2026 ShopHub. All rights reserved.</span>
           <div className="flex gap-2">
             {['VISA', 'MC', 'PayPal', 'Stripe'].map(pay => (

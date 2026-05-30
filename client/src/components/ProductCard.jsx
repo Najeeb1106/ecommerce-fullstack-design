@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const ProductCard = ({ product, toggleWishlist, addToCart, inWishlist = false }) => {
+  const pid = product._id || product.id;
+
   // Simple stars helper
   const stars = (rating) => {
     const full = Math.floor(rating);
@@ -19,11 +21,11 @@ const ProductCard = ({ product, toggleWishlist, addToCart, inWishlist = false })
         )}
         <button 
           className={`absolute top-2.5 right-2.5 bg-white border-none rounded-full w-8 h-8 flex items-center justify-center cursor-pointer shadow-sm transition-colors duration-200 z-10 ${inWishlist ? 'text-red' : 'text-gray-400 hover:text-red'}`}
-          onClick={(e) => { e.stopPropagation(); toggleWishlist?.(product.id); }}
+          onClick={(e) => { e.stopPropagation(); toggleWishlist?.(pid); }}
         >
           {inWishlist ? '❤️' : '🤍'}
         </button>
-        <Link to={`/product/${product.id}`} className="block overflow-hidden max-w-full">
+        <Link to={`/product/${pid}`} className="block overflow-hidden max-w-full">
           <img 
             src={product.img} 
             alt={product.name} 
@@ -34,7 +36,7 @@ const ProductCard = ({ product, toggleWishlist, addToCart, inWishlist = false })
         </Link>
       </div>
       <div className="p-3">
-        <Link to={`/product/${product.id}`} className="block text-[13px] font-medium text-gray-800 leading-tight mb-1.5 line-clamp-2 h-[34px] hover:text-blue transition-colors">
+        <Link to={`/product/${pid}`} className="block text-[13px] font-medium text-gray-800 leading-tight mb-1.5 line-clamp-2 h-[34px] hover:text-blue transition-colors">
           {product.name}
         </Link>
         <div className="flex items-center gap-1 mb-1.5">

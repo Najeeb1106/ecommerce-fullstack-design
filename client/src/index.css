@@ -3,9 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  body { 
+  html, body {
     background-color: #f5f6f8; 
-    color: #202124; 
+    color: #202124;
+    overflow-x: hidden;
+    width: 100%;
   }
 }
 
